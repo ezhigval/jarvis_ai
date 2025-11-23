@@ -1,0 +1,104 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 55;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		APP_MAIN_SWIFT /* Main.swift in Sources */ = {isa = PBXBuildFile; fileRef = APP_MAIN_FILE /* Main.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		APP_MAIN_FILE /* Main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JarvisApp/App/Main.swift; sourceTree = SOURCE_ROOT; };
+		PRODUCT_REF /* JarvisApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JarvisApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		ROOT_GROUP = {isa = PBXGroup; children = (APP_GROUP, PRODUCTS_GROUP,); sourceTree = "<group>"; };
+		APP_GROUP = {isa = PBXGroup; children = (APP_MAIN_FILE,); path = JarvisApp; sourceTree = SOURCE_ROOT; };
+		PRODUCTS_GROUP = {isa = PBXGroup; children = (PRODUCT_REF,); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		APP_TARGET /* JarvisApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = APP_CONFIG_LIST;
+			buildPhases = (SOURCES_BUILD_PHASE,);
+			buildRules = ();
+			dependencies = ();
+			name = JarvisApp;
+			productName = JarvisApp;
+			productReference = PRODUCT_REF /* JarvisApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		PROJECT /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					APP_TARGET = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = PROJECT_CONFIG_LIST;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en,);
+			mainGroup = ROOT_GROUP;
+			productRefGroup = PRODUCTS_GROUP;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (APP_TARGET,);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		SOURCES_BUILD_PHASE = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (APP_MAIN_SWIFT,); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		DEBUG_CONFIG /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = JarvisApp/SupportingFiles/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = ezhigval.JarvisApp;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_VERSION = 5.0;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				DEVELOPMENT_TEAM = "";
+			};
+			name = Debug;
+		};
+		RELEASE_CONFIG /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = JarvisApp/SupportingFiles/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = ezhigval.JarvisApp;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_VERSION = 5.0;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				DEVELOPMENT_TEAM = "";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		PROJECT_CONFIG_LIST = {isa = XCConfigurationList; buildConfigurations = (DEBUG_CONFIG, RELEASE_CONFIG,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		APP_CONFIG_LIST = {isa = XCConfigurationList; buildConfigurations = (DEBUG_CONFIG, RELEASE_CONFIG,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+/* End XCConfigurationList section */
+
+	};
+	rootObject = PROJECT /* Project object */;
+}

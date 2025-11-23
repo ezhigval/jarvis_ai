@@ -1,0 +1,17 @@
+.build/
+.swiftpm/
+DerivedData/
+.DS_Store
+xcuserdata/
+*.xcworkspace
+*.playground
+*.moved-aside
+.idea/
+.vscode/
+Pods/
+Carthage/
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+BuildProducts/
+*.xcuserstate
