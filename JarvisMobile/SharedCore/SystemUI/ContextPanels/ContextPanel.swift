@@ -1,4 +1,5 @@
 import SwiftUI
+import JarvisSharedCore
 
 public struct ContextPanel: View {
     @ObservedObject public var manager: ContextPanelManager

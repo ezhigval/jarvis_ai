@@ -1,5 +1,6 @@
 import SwiftUI
 import JarvisCore
+import JarvisSharedCore
 
 public extension ThemeManager {
     func apply(from config: JarvisConfigBundleV2?, systemScheme: ColorScheme?) {

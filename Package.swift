@@ -9,100 +9,69 @@ let package = Package(
         .iOS(.v16)
     ],
     products: [
+        // Core engine & shared logic
         .library(
             name: "JarvisCore",
             targets: ["JarvisCore"]
         ),
+        // Shared UI/UX and design system for all mobile clients
         .library(
-            name: "JarvisMobileSharedCore",
-            targets: ["JarvisMobile"]
+            name: "JarvisSharedCore",
+            targets: ["JarvisSharedCore"]
         ),
+        // Mobile environment layer: environment, voice, overlay, onboarding, system UI
         .library(
-            name: "JarvisMobileIOSModule",
-            targets: ["JarvisMobileIOSModule"]
-        ),
-        .executable(
-            name: "JarvisMacApp",
-            targets: ["JarvisMacApp"]
-        ),
-        .executable(
-            name: "JarvisControlCenter",
-            targets: ["JarvisControlCenter"]
-        ),
-        .executable(
-            name: "JarvisiOS",
-            targets: ["JarvisiOS"]
-        ),
-        .executable(
-            name: "JarvisiPad",
-            targets: ["JarvisiPad"]
-        ),
-        .executable(
-            name: "JarvisWatch",
-            targets: ["JarvisWatch"]
+            name: "JarvisMobileEnv",
+            targets: ["JarvisMobileEnv"]
         )
     ],
     dependencies: [
         // External dependencies can be added here (e.g. local LLM backends) by the host project.
     ],
     targets: [
+        // Core Swift package with all non-UI / non-platform specific logic
         .target(
             name: "JarvisCore",
             path: "Sources/JarvisCore"
         ),
+
+        // Shared mobile UI toolkit (design tokens, components, base UI framework pieces)
         .target(
-            name: "JarvisMobile",
+            name: "JarvisSharedCore",
             dependencies: [
                 "JarvisCore"
             ],
-            path: "JarvisMobile/SharedCore"
+            path: "JarvisMobile/SharedCore",
+            sources: [
+                "DesignSystem",
+                "UIFramework/Components"
+            ]
         ),
+
+        // Mobile environment layer: integrates core with iOS/iPadOS/watchOS UI, voice, overlay, onboarding
         .target(
-            name: "JarvisMobileIOSModule",
+            name: "JarvisMobileEnv",
             dependencies: [
                 "JarvisCore",
-                "JarvisMobile"
+                "JarvisSharedCore"
             ],
-            path: "Sources/JarvisMobileIOSModule"
-        ),
-        .executableTarget(
-            name: "JarvisMacApp",
-            dependencies: [
-                "JarvisCore",
-                "JarvisMobile"
-            ],
-            path: "JarvisMacApp"
-        ),
-        .executableTarget(
-            name: "JarvisControlCenter",
-            dependencies: [
-                "JarvisCore"
-            ],
-            path: "JarvisControlCenter"
-        ),
-        .executableTarget(
-            name: "JarvisiOS",
-            dependencies: [
-                "JarvisCore",
-                "JarvisMobile"
-            ],
-            path: "JarvisMobile/iOS"
-        ),
-        .executableTarget(
-            name: "JarvisiPad",
-            dependencies: [
-                "JarvisCore",
-                "JarvisMobile"
-            ],
-            path: "JarvisMobile/iPadOS"
-        ),
-        .executableTarget(
-            name: "JarvisWatch",
-            dependencies: [
-                "JarvisCore",
-                "JarvisMobile"
-            ],
-            path: "JarvisMobile/WatchOS"
+            path: "JarvisMobile/SharedCore",
+            sources: [
+                "DynamicIsland",
+                "HighLevelUI",
+                "MobileAgentHooks",
+                "MobileEnvironment",
+                "MobileLLMClient",
+                "MobilePermissions",
+                "MobileUIAutomation",
+                "MobileVoiceEngine",
+                "Onboarding",
+                "SystemUI",
+                "UIFramework/AOD",
+                "UIFramework/DynamicIsland",
+                "UIFramework/Overlay",
+                "UIFramework/Voice"
+            ]
         )
     ]
 )

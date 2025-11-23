@@ -1,6 +1,6 @@
 import SwiftUI
 import JarvisCore
-import JarvisMobile
+import JarvisSharedCore
 
 public struct JarvisOverlayView: View {
     @ObservedObject private var overlay: JarvisOverlayController

@@ -1,5 +1,6 @@
 import SwiftUI
 import JarvisCore
+import JarvisSharedCore
 
 public struct SystemOverlayViewV3: View {
     @ObservedObject private var controller: SystemOverlayControllerV3
