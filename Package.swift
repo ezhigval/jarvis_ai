@@ -13,6 +13,14 @@ let package = Package(
             name: "JarvisCore",
             targets: ["JarvisCore"]
         ),
+        .library(
+            name: "JarvisMobileSharedCore",
+            targets: ["JarvisMobile"]
+        ),
+        .library(
+            name: "JarvisMobileIOSModule",
+            targets: ["JarvisMobileIOSModule"]
+        ),
         .executable(
             name: "JarvisMacApp",
             targets: ["JarvisMacApp"]
@@ -48,6 +56,14 @@ let package = Package(
                 "JarvisCore"
             ],
             path: "JarvisMobile/SharedCore"
+        ),
+        .target(
+            name: "JarvisMobileIOSModule",
+            dependencies: [
+                "JarvisCore",
+                "JarvisMobile"
+            ],
+            path: "Sources/JarvisMobileIOSModule"
         ),
         .executableTarget(
             name: "JarvisMacApp",
